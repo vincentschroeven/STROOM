@@ -501,9 +501,8 @@ function maakChart(id, labels, data, kleuren) {{
   const toestelEl = document.getElementById('gezin-toestellen');
   if (vd && reeks.length && reeks[0].dag === vandaagISO) {{
     const nuPrijs = reeks[0].prijs;
-    const gesorteerd = [...vd.eind].sort((a, b) => a - b);
-    const rang = gesorteerd.filter(p => p < nuPrijs).length / gesorteerd.length;
-    const stand = rang < 1/3 ? 'goedkoop' : (rang >= 2/3 ? 'duur' : 'normaal');
+    // in het algemeen, met dezelfde grenzen als de kleuren: groen = goedkoop, rood = duur
+    const stand = nuPrijs < GRENS_MATIG ? 'goedkoop' : (nuPrijs >= GRENS_DUUR ? 'duur' : 'normaal');
     const titels = {{ goedkoop: 'Nu is stroom goedkoop', normaal: 'Nu is stroom gewoon', duur: 'Nu is stroom duur' }};
     const subs = {{ goedkoop: 'Goed moment voor de zware toestellen.', normaal: 'Kan, maar straks is het goedkoper.', duur: 'Zware toestellen beter even laten wachten.' }};
 
